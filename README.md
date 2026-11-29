@@ -37,7 +37,7 @@ e2e/
   tasks.spec.js        E2E-tester (Playwright)
 .github/workflows/
   tests.yml            CI: kör Vitest och Playwright vid varje push
-docs/screenshots/      Skärmbilder från testkörningar
+docs/screenshots/      Skärmbilder på monitorering och incident
 ```
 
 Logiken ligger i `taskService.js` som rena funktioner. Därför kan den enhetstestas utan webbläsare. `App.jsx` anropar funktionerna och hanterar fel.
@@ -135,10 +135,7 @@ Lokal körning 2026-11-27:
   7 passed (11.5s)
 ```
 
-Skärmbilder:
 
-![Vitest](docs/screenshots/vitest.png)
-![Playwright](docs/screenshots/playwright.png)
 
 ## Loggning
 
@@ -165,7 +162,6 @@ Panelen **Monitorering** längst ned i appen visar:
 - **Slutförda uppgifter**: beräknas med `countCompleted()`.
 - **Logg**: alla loggrader i tidsordning.
 
-![Monitorering](docs/screenshots/monitoring.png)
 
 ## Incident – simulerat lagringsfel
 
@@ -187,7 +183,6 @@ Kryssa i **Simulera lagringsfel (incident)** i monitoreringspanelen. Då kastar 
 
 Hela flödet är automatiserat i E2E-test 6.
 
-![Incident](docs/screenshots/incident.png)
 
 ### Vad hände och hur upptäcktes det?
 
@@ -222,22 +217,23 @@ Varje jobb får en grön bock om det lyckas och ett rött kryss om det misslycka
 
 ## Analys och reflektion
 
-**Vilka typer av fel upptäcktes med enhetstester respektive E2E-tester?**
-Enhetstesterna hittar logikfel i isolerade funktioner: validering (blank titel, fel typ, gränsen 100 tecken), fel uppgift som ändras eller tas bort, fel räkning av slutförda uppgifter, och att lagringsfunktionen kastar fel i rätt läge. De är snabba (under 1 s) och visar exakt vilken funktion som är fel. E2E-testerna hittar fel som bara syns när delarna kopplas ihop. Exempel: en knapp som inte anropar rätt funktion, state som inte uppdateras, data som inte överlever en riktig `reload()`, ett felmeddelande som inte visas, och att appen inte kraschar när `localStorage` innehåller trasig JSON. E2E-testet för korrupt data kontrollerar att felet fångas när appen startar (`initialTasks`). Ett enhetstest av `loadTasks` visar bara att funktionen kastar fel, inte att appen överlever det.
+Vilka typer av fel upptäcktes med enhetstester respektive E2E tester?:
 
-**Hur hjälpte loggningen dig att identifiera incidenten?**
-Loggraden `[ERROR] HH:MM:SS - Failed to save task: "Sparas inte"` visar vad som hände, när det hände och vilken uppgift som påverkades. Raden `Incident simulation enabled` strax före visade orsaken. Tidsstämplarna gör det lätt att koppla felet till användarens handling.
+Enhetstesterna hittar logikfel i dem isolerade funktionerna: validering blank titel, fel typ, gränsen 100 tecken, fel uppgift som ändras eller raderas, fel räkning av slutförda uppgifter, och att lagringsfunktionen kastar fel i rätt läge. E2E testerna hittar fel som bara syndes när delarna kopplas ihop. till exempel en knapp som inte anropar rätt funktion, state som inte uppdateras, data som inte överlever en riktig reload(), ett felmeddelande som inte visas, och att appen inte kraschar när localstorage innehåller trasig Json. E2E testet för korrupt data kontrollerar att felet fångas när appen startar initialTasks. Ett enhetstest av loadTasks visar bara att funktionen kastar fel, inte att appen överlever det.
 
-**Vad kunde du se i monitoreringsinformationen?**
-**Fel** gick från 0 till 1 medan **Skapade uppgifter** stod kvar på 0. Det visar att försöket gjordes men misslyckades. Efter återställningen ökade **Skapade uppgifter** igen och **Fel** låg stilla. Det visar att systemet var friskt.
+Hur hjälpte loggningen dig att identifiera incidenten?:
 
-**Hur verifierade du att problemet var löst?**
-Jag stängde av simuleringen och skapade en ny uppgift. Uppgiften syntes i listan, räknaren för skapade uppgifter ökade och inga nya fel loggades. Efter `reload()` fanns uppgiften kvar, och den misslyckade uppgiften fanns inte. Samma kontroll görs automatiskt i E2E-test 6, så en regression upptäcks i CI.
+Loggraden ERROR failed to save task: "sparas inte" visar vad som hände, när det hände och vad som påverkades. Raden incident simulation enabled strax före visade orsaken. Tids markören gör det lätt att koppla felet till användarens handling.
 
-**Hur skulle du kunna förbättra testningen och monitoreringen i ett större system?**
-- Skicka loggar till en central tjänst (t.ex. Sentry, Datadog eller Grafana Loki) i stället för bara konsolen. Använd strukturerad JSON-loggning med användar-id och korrelations-id.
-- Spara mätvärden över tid (Prometheus/Grafana) med larm vid hög felfrekvens. Mät även svarstider och tillgänglighet.
-- Mät testtäckning (`vitest --coverage`) med en miniminivå i CI. Lägg till komponenttester med React Testing Library.
-- Kör E2E i flera webbläsare (Firefox, WebKit) och mobila vyer. Lägg till automatiska tillgänglighetstester (axe).
-- Lägg till kontraktstester och integrationstester mot en riktig backend, och smoke-tester efter varje deploy.
-- Skriv runbooks och postmortems för incidenter.
+Vad kunde du se i monitoreringsinformationen? :
+
+Fel gick från 0 till 1 medan skapade uppgifter stod kvar på 0. Det visar att försöket gjordes men misslyckades. Efter återställningen ökade skapade uppgifter igen och fel låg stilla. Det visar att systemet var friskt.
+
+Hur verifierade du att problemet var löst?:
+Jag stängde av simuleringen och skapade en ny uppgift. Uppgiften var i  listan, räknaren för skapade uppgifter ökade och inga nya fel loggades. Efter reload()  fanns uppgiften kvar, och den misslyckade uppgiften fanns inte.
+
+Hur skulle du kunna förbättra testningen och monitoreringen i ett större system?:
+
+Spara mätvärden över tid med larm vid hög felfrekvens. Mät även svarstider och tillgänglighet.
+Mät testtäckning vitest --coverage med en miniminivå i CI. Lägg till komponenttester med React Testing Library.
+Kör E2E i flera webbläsare (Firefox, WebKit) och mobila vyer. Lägg till automatiska tillgänglighetstester (axe).
