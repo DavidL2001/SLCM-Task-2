@@ -215,7 +215,7 @@ Varje jobb får en grön bock om det lyckas och ett rött kryss om det misslycka
 
 ### Dokumenterad körning
 
-- Körning: Tests #1, commit `946cf00`, branch `main`, 34 s
+- Körning: Tests #2, commit `13dec03`, branch `main`, 36 s
 - Resultat: Enhetstester ✅, E2E-tester ✅
 
 
