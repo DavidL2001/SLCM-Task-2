@@ -2,7 +2,7 @@
 
 Ett enkelt ärendehanteringssystem byggt med **React + JavaScript (Vite)**. Användaren kan skapa, slutföra och ta bort uppgifter. Uppgifterna sparas i `localStorage`. Projektet innehåller enhetstester (**Vitest**), E2E-tester (**Playwright**), loggning, en monitoreringspanel, en simulerad incident och CI med **GitHub Actions**.
 
-![Tests](https://github.com/<ANVÄNDARE>/<REPO>/actions/workflows/tests.yml/badge.svg)
+![Tests](https://github.com/DavidL2001/SLCM-Task-2/actions/workflows/tests.yml/badge.svg)
 
 ## Innehåll
 
@@ -76,37 +76,37 @@ Playwright bygger och startar appen automatiskt (`webServer` i `playwright.confi
 
 **Enhetstester – 18 st** (`src/taskService.test.js`)
 
-| # | Test | Krav |
+| # | Test | Område |
 |---|------|------|
-| 1 | Skapar uppgift med korrekt titel, beskrivning, status och id | G |
-| 2 | Kan inte skapa uppgift utan titel | G |
-| 3 | Ändrar status till Slutförd (och bara för rätt uppgift) | G |
-| 4 | Tar bort en uppgift | G |
-| 5 | Räknar antalet slutförda uppgifter korrekt | G |
-| 6–9 | Avvisar ogiltig titel: `"   "`, `null`, `undefined`, `42` | VG – ogiltig inmatning |
-| 10 | Trimmar blanksteg, tillåter 100 tecken, avvisar 101 | VG – gränsfall |
-| 11 | Okänt id ändrar inte listan (slutför/ta bort) | VG – gränsfall |
-| 12 | Sparade uppgifter läses in igen (siduppdatering) | VG – persistens |
-| 13 | Tom lagring eller data som inte är en lista ger `[]` | VG – gränsfall |
-| 14 | Korrupt JSON i `localStorage` kastar fel | VG – lagringsfel |
-| 15 | Simulerat lagringsfel kastar `Failed to save task` och skriver inget | VG – lagringsfel |
-| 16 | Full lagring (`QuotaExceededError`) kastas vidare | VG – lagringsfel |
-| 17 | Loggrad har formatet `[INFO] 10:30:15 - ...` | VG – loggning |
-| 18 | `logger.error` skriver till `console.error` och sparar posten | VG – loggning |
+| 1 | Skapar uppgift med korrekt titel, beskrivning, status och id | Grundfunktion |
+| 2 | Kan inte skapa uppgift utan titel | Grundfunktion |
+| 3 | Ändrar status till Slutförd (och bara för rätt uppgift) | Grundfunktion |
+| 4 | Tar bort en uppgift | Grundfunktion |
+| 5 | Räknar antalet slutförda uppgifter korrekt | Grundfunktion |
+| 6–9 | Avvisar ogiltig titel: `"   "`, `null`, `undefined`, `42` | Ogiltig inmatning |
+| 10 | Trimmar blanksteg, tillåter 100 tecken, avvisar 101 | Gränsfall |
+| 11 | Okänt id ändrar inte listan (slutför/ta bort) | Gränsfall |
+| 12 | Sparade uppgifter läses in igen (siduppdatering) | Persistens |
+| 13 | Tom lagring eller data som inte är en lista ger `[]` | Gränsfall |
+| 14 | Korrupt JSON i `localStorage` kastar fel | Lagringsfel |
+| 15 | Simulerat lagringsfel kastar `Failed to save task` och skriver inget | Lagringsfel |
+| 16 | Full lagring (`QuotaExceededError`) kastas vidare | Lagringsfel |
+| 17 | Loggrad har formatet `[INFO] 10:30:15 - ...` | Loggning |
+| 18 | `logger.error` skriver till `console.error` och sparar posten | Loggning |
 
 **E2E-tester – 7 st** (`e2e/tasks.spec.js`)
 
-| # | Test | Krav |
+| # | Test | Område |
 |---|------|------|
-| 1 | Skapa uppgift: fyll i titel och beskrivning, klicka, uppgiften syns i listan | G |
-| 2 | Slutför uppgift: status visas som Slutförd | G |
-| 3 | Ta bort uppgift: uppgiften syns inte längre | G |
-| 4 | Blank titel: felmeddelande visas, ingen uppgift skapas, felräknaren ökar | VG – ogiltig inmatning |
-| 5 | Uppgift och status finns kvar efter `page.reload()` | VG – persistens |
-| 6 | Incident: lagringsfel loggas, räknas och appen kan återställas | VG – lagringsfel |
-| 7 | Korrupt data i `localStorage` kraschar inte appen och loggas som fel | VG – gränsfall |
+| 1 | Skapa uppgift: fyll i titel och beskrivning, klicka, uppgiften syns i listan | Grundfunktion |
+| 2 | Slutför uppgift: status visas som Slutförd | Grundfunktion |
+| 3 | Ta bort uppgift: uppgiften syns inte längre | Grundfunktion |
+| 4 | Blank titel: felmeddelande visas, ingen uppgift skapas, felräknaren ökar | Ogiltig inmatning |
+| 5 | Uppgift och status finns kvar efter `page.reload()` | Persistens |
+| 6 | Incident: lagringsfel loggas, räknas och appen kan återställas | Lagringsfel |
+| 7 | Korrupt data i `localStorage` kraschar inte appen och loggas som fel | Gränsfall |
 
-### Motivering av VG-testerna
+### Motivering av de utökade testerna
 
 - **Ogiltig inmatning** (blank titel, `null`, fel typ, för lång titel). Det är de vanligaste användarfelen. De får inte skapa trasiga uppgifter.
 - **Persistens efter siduppdatering.** Det är ett kärnkrav. Det testas både i logiken (spara och läsa) och i en riktig webbläsare med `reload()`.
@@ -124,15 +124,15 @@ Lokal körning 2026-11-27:
 ```
 
 ```
-  ok 1 [chromium] › e2e\tasks.spec.js › G – användarflöden › Test 1 – skapa uppgift
-  ok 2 [chromium] › e2e\tasks.spec.js › G – användarflöden › Test 2 – slutför uppgift
-  ok 3 [chromium] › e2e\tasks.spec.js › G – användarflöden › Test 3 – ta bort uppgift
-  ok 4 [chromium] › e2e\tasks.spec.js › VG – ... › tom eller blank titel skapar ingen uppgift och visar fel
-  ok 5 [chromium] › e2e\tasks.spec.js › VG – ... › uppgifter och status finns kvar efter siduppdatering
-  ok 6 [chromium] › e2e\tasks.spec.js › VG – ... › incident: lagringsfel loggas, räknas och kan återställas
-  ok 7 [chromium] › e2e\tasks.spec.js › VG – ... › korrupt data i localStorage kraschar inte appen och loggas som fel
+  ok 1 [chromium] › e2e\tasks.spec.js › Användarflöden › Test 1 – skapa uppgift
+  ok 2 [chromium] › e2e\tasks.spec.js › Användarflöden › Test 2 – slutför uppgift
+  ok 3 [chromium] › e2e\tasks.spec.js › Användarflöden › Test 3 – ta bort uppgift
+  ok 4 [chromium] › e2e\tasks.spec.js › Gränsfall, lagring och incident › tom eller blank titel skapar ingen uppgift och visar fel
+  ok 5 [chromium] › e2e\tasks.spec.js › Gränsfall, lagring och incident › uppgifter och status finns kvar efter siduppdatering
+  ok 6 [chromium] › e2e\tasks.spec.js › Gränsfall, lagring och incident › incident: lagringsfel loggas, räknas och kan återställas
+  ok 7 [chromium] › e2e\tasks.spec.js › Gränsfall, lagring och incident › korrupt data i localStorage kraschar inte appen och loggas som fel
 
-  7 passed (16.5s)
+  7 passed (11.5s)
 ```
 
 Skärmbilder:
@@ -215,16 +215,15 @@ Varje jobb får en grön bock om det lyckas och ett rött kryss om det misslycka
 
 ### Dokumenterad körning
 
-<!-- Fyll i efter första körningen -->
-- Körning: `<länk till Actions-körning>`
+- Körning: Tests #1, commit `946cf00`, branch `main`, 34 s
 - Resultat: Enhetstester ✅, E2E-tester ✅
 
-![GitHub Actions](docs/screenshots/github-actions.png)
+
 
 ## Analys och reflektion
 
 **Vilka typer av fel upptäcktes med enhetstester respektive E2E-tester?**
-Enhetstesterna hittar logikfel i isolerade funktioner: validering (blank titel, fel typ, gränsen 100 tecken), fel uppgift som ändras eller tas bort, fel räkning av slutförda uppgifter, och att lagringsfunktionen kastar fel i rätt läge. De är snabba (under 1 s) och visar exakt vilken funktion som är fel. E2E-testerna hittar fel som bara syns när delarna kopplas ihop. Exempel: en knapp som inte anropar rätt funktion, state som inte uppdateras, data som inte överlever en riktig `reload()`, ett felmeddelande som inte visas, och att appen inte kraschar när `localStorage` innehåller trasig JSON. Under utvecklingen visade E2E-testet för korrupt data att felet måste fångas när appen startar (`initialTasks`). Ett enhetstest av `loadTasks` visar bara att funktionen kastar fel, inte att appen överlever det.
+Enhetstesterna hittar logikfel i isolerade funktioner: validering (blank titel, fel typ, gränsen 100 tecken), fel uppgift som ändras eller tas bort, fel räkning av slutförda uppgifter, och att lagringsfunktionen kastar fel i rätt läge. De är snabba (under 1 s) och visar exakt vilken funktion som är fel. E2E-testerna hittar fel som bara syns när delarna kopplas ihop. Exempel: en knapp som inte anropar rätt funktion, state som inte uppdateras, data som inte överlever en riktig `reload()`, ett felmeddelande som inte visas, och att appen inte kraschar när `localStorage` innehåller trasig JSON. E2E-testet för korrupt data kontrollerar att felet fångas när appen startar (`initialTasks`). Ett enhetstest av `loadTasks` visar bara att funktionen kastar fel, inte att appen överlever det.
 
 **Hur hjälpte loggningen dig att identifiera incidenten?**
 Loggraden `[ERROR] HH:MM:SS - Failed to save task: "Sparas inte"` visar vad som hände, när det hände och vilken uppgift som påverkades. Raden `Incident simulation enabled` strax före visade orsaken. Tidsstämplarna gör det lätt att koppla felet till användarens handling.

@@ -22,7 +22,7 @@ function fakeStorage(initial = {}) {
   }
 }
 
-describe('G – grundfunktionalitet', () => {
+describe('Grundfunktionalitet', () => {
   it('skapar en uppgift med korrekt information', () => {
     const task = createTask('Learn Vitest', 'Skriv enhetstester')
     expect(task).toMatchObject({
@@ -60,7 +60,7 @@ describe('G – grundfunktionalitet', () => {
   })
 })
 
-describe('VG – ogiltig inmatning och gränsfall', () => {
+describe('Ogiltig inmatning och gränsfall', () => {
   it.each([['   '], [null], [undefined], [42]])('avvisar ogiltig titel %j', (title) => {
     expect(() => createTask(title)).toThrow('Title is required')
   })
@@ -78,7 +78,7 @@ describe('VG – ogiltig inmatning och gränsfall', () => {
   })
 })
 
-describe('VG – lagring', () => {
+describe('Lagring', () => {
   it('sparade uppgifter finns kvar när de läses in igen (siduppdatering)', () => {
     const storage = fakeStorage()
     const tasks = [createTask('Kvar efter reload')]
@@ -111,7 +111,7 @@ describe('VG – lagring', () => {
   })
 })
 
-describe('VG – loggning', () => {
+describe('Loggning', () => {
   afterEach(() => {
     vi.restoreAllMocks()
     logger.clear()

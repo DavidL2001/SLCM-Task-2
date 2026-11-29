@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/')
 })
 
-test.describe('G – användarflöden', () => {
+test.describe('Användarflöden', () => {
   test('Test 1 – skapa uppgift', async ({ page }) => {
     await createTask(page, 'Learn Playwright', 'Skriv E2E-tester')
     await expect(taskItem(page, 'Learn Playwright')).toBeVisible()
@@ -36,7 +36,7 @@ test.describe('G – användarflöden', () => {
   })
 })
 
-test.describe('VG – gränsfall, lagring och incident', () => {
+test.describe('Gränsfall, lagring och incident', () => {
   test('tom eller blank titel skapar ingen uppgift och visar fel', async ({ page }) => {
     await createTask(page, '   ', 'bara beskrivning')
     await expect(page.getByRole('alert')).toContainText('Title is required')
